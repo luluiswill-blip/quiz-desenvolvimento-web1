@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Desenvolvimento Web</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="light-mode">
+  <h1>Quiz - Desenvolvimento Web</h1>
+
+  <!-- Botão de modo claro/escuro -->
+  <button id="toggleModeBtn">🌙 Modo Escuro</button>
+
+  <!-- Campo de nome -->
+  <div class="name-container">
+    <label for="userName">Digite seu nome:</label>
+    <input type="text" id="userName" placeholder="Seu nome">
+  </div>
+
+  <!-- Barra de progresso -->
+  <div id="progressContainer">
+    <div id="progressBar"></div>
+  </div>
+
+  <!-- Área principal do quiz -->
+  <div id="quiz">
+    <p id="question"></p>
+    <div id="options"></div>
+    <button id="nextBtn" onclick="checkAnswer()" disabled>Próxima</button>
+  </div>
+
+  <!-- Resultado final -->
+  <div id="result" style="display: none;"></div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Desenvolvido por: 
+      <span class="devs">Bárbara Petronilio | Ericka Vitoria | Pedro Vitor | Luis William</span>
+    </p>
+    <p>© 2025 Todos os direitos reservados</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // ===== Script do modo claro/escuro =====
+    const themeToggle = document.getElementById("toggleModeBtn");
+    const body = document.body;
+
+    // Define modo inicial
+    if (!body.classList.contains("light-mode") && !body.classList.contains("dark-mode")) {
+      body.classList.add("light-mode");
+    }
+
+    // Alternar modo
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      body.classList.toggle("light-mode");
+
+      // Muda o texto do botão conforme o modo
+      if (body.classList.contains("dark-mode")) {
+        themeToggle.textContent = "☀️ Modo Claro";
+      } else {
+        themeToggle.textContent = "🌙 Modo Escuro";
+      }
+    });
+  </script>
+</body>
+</html>

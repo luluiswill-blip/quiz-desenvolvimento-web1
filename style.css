@@ -1,0 +1,250 @@
+/* ===== Estrutura da página ===== */
+html, 
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== Modos claro e escuro ===== */
+body.light-mode { 
+  background: #e0f7fa; 
+  color: #212121; 
+}
+
+body.dark-mode { 
+  background: #121212; 
+  color: #e0e0e0; 
+}
+
+/* ===== Cabeçalho ===== */
+h1 { 
+  text-align: center; 
+  margin-top: 20px; 
+}
+
+body.light-mode h1 { 
+  color: #006064; 
+}
+
+body.dark-mode h1 { 
+  color: #4dd0e1; 
+}
+
+/* ===== Quiz e resultado ===== */
+#quiz, 
+#result {
+  flex: 1;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode #quiz, 
+body.light-mode #result {
+  background: #ffffff; 
+  color: #212121; 
+}
+
+body.dark-mode #quiz, 
+body.dark-mode #result { 
+  background: #1e1e1e; 
+  color: #e0e0e0; 
+}
+
+/* ===== Opções ===== */
+.option-label {
+  display: block;
+  background-color: #f2f2f2;
+  color: #333;
+  padding: 12px;
+  margin: 8px auto;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+  width: 90%;
+  max-width: 600px;
+  transition: all 0.3s ease;
+}
+
+.option-label.correct { 
+  background-color: #4caf50 !important; 
+  color: white !important; 
+}
+
+.option-label.wrong { 
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+body.dark-mode .option-label.correct { 
+  background-color: #4caf50 !important;
+  color: #ffffff !important; 
+}
+
+body.dark-mode .option-label.wrong { 
+  background-color: #f44336 !important;
+  color: #ffffff !important; 
+}
+
+/* ===== Barra de progresso ===== */
+#progressContainer {
+  width: 80%;
+  max-width: 600px;
+  height: 20px;
+  background-color: #cfd8dc;
+  border-radius: 10px;
+  margin: 20px auto;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00bcd4, #4caf50);
+  transition: width 0.4s ease;
+  border-radius: 10px;
+}
+
+/* ===== Animação ao passar o mouse ===== */
+.option-label:hover {
+  background-color: #e0f7fa;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+  border-color: #00bcd4;
+}
+
+/* ===== Quando marcada ===== */
+input[type="radio"]:checked + .option-label {
+  background-color: #00bcd4;
+  color: white;
+  transform: scale(1.02);
+  box-shadow: 0 0 10px rgba(0, 188, 212, 0.7);
+}
+
+/* ===== Botões ===== */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light-mode button { 
+  background: #455a64; 
+  color: white; 
+}
+
+body.light-mode button:hover:enabled { 
+  background: #37474f; 
+}
+
+body.light-mode button:disabled { 
+  background: #90a4ae; 
+}
+
+body.dark-mode button { 
+  background: #00bcd4; 
+  color: #212121; 
+}
+
+body.dark-mode button:hover:enabled { 
+  background: #0097a7; 
+}
+
+body.dark-mode button:disabled {
+  background: #80deea; 
+}
+
+/* ===== Campo de nome ===== */
+.name-container {
+  text-align: center;
+  margin: 30px auto;
+  padding: 0 20px;
+  max-width: 900px;
+}
+
+.name-container label {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+#userName { 
+  display: block; 
+  margin: 10px auto; 
+  padding: 12px; 
+  width: 100%; 
+  font-size: 17px;
+  border-radius: 8px; 
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+#userName:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 6px rgba(0, 188, 212, 0.6);
+}
+
+body.light-mode #userName { 
+  background: #ffffff; 
+  color: #212121; 
+  border: 1px solid #ccc; 
+}
+
+body.dark-mode #userName { 
+  background: #263238; 
+  color: #e0e0e0; 
+  border: 1px solid #555; 
+}
+
+/* ===== Rodapé ===== */
+footer { 
+  text-align: center; 
+  padding: 15px 0; 
+  border-radius: 8px; 
+  font-size: 14px; 
+  transition: background 0.3s, color 0.3s; 
+  margin-top: auto; 
+}
+
+body.light-mode footer { 
+  background: #455a64; 
+  color: #ffffff; 
+}
+
+body.light-mode footer a { 
+  color: #b2ebf2; 
+}
+
+body.dark-mode footer { 
+  background: #263238; 
+  color: #e0e0e0; 
+}
+
+body.dark-mode footer a { 
+  color: #80cbc4; 
+}
+
+/* ===== Gráfico ===== */
+.chart-container {
+  width: 200px;
+  height: 200px;
+  margin: 20px auto;
+}
